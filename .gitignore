@@ -1,0 +1,11 @@
+node_modules/
+.next/
+coverage/
+.env
+.env.local
+.env.*.local
+.agents/
+*.log
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
