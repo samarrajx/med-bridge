@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
     "smoke": "node scripts/live-smoke.mjs"
   },
   "dependencies": {
@@ -24,6 +25,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.65.2",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.1",
@@ -35,6 +38,7 @@
     "axe-core": "^4.14.1",
     "eslint": "^9.18.0",
     "eslint-config-next": "^16.5.0",
+    "fast-check": "^4.11.0",
     "jsdom": "^26.0.0",
     "prettier": "^3.4.2",
     "typescript": "^5.7.3",

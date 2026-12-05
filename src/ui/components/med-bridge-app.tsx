@@ -20,12 +20,7 @@ export function MedBridgeApp() {
         onToggleTheme={wf.toggleTheme}
         onReset={wf.resetSession}
       />
-      <div
-        aria-live="polite"
-        role="status"
-        className="muted no-print"
-        style={{ minHeight: '1.25rem' }}
-      >
+      <div aria-live="polite" role="status" className="muted no-print status-slot">
         {wf.statusMessage}
       </div>
       {wf.errorMessage && (

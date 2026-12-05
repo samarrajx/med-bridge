@@ -84,12 +84,12 @@ function GateHeader({
 }) {
   return (
     <>
-      <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
+      <div className="row-between">
         <div>
-          <h2 id="verify-heading" style={{ marginTop: 0, marginBottom: '0.25rem' }}>
+          <h2 id="verify-heading" className="heading-stage">
             2. Human Verification Gate
           </h2>
-          <p className="muted" style={{ margin: 0 }}>
+          <p className="muted m-0">
             Confirm or edit extracted items before running NIH RxNorm &amp; openFDA checks.
           </p>
         </div>
@@ -122,7 +122,7 @@ function GateFooter({
   onVerify: () => void;
 }) {
   return (
-    <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
+    <div className="row-between">
       <div className="row-wrap">
         <button type="button" className="btn" onClick={onBack} disabled={loading}>
           <ArrowLeft size={16} aria-hidden="true" />
@@ -156,9 +156,14 @@ function MedicationsEditableTable({
   onChange: (meds: ExtractedMedication[]) => void;
 }) {
   return (
-    <div className="table-wrap">
+    <div
+      className="table-wrap"
+      role="region"
+      aria-label="Editable extracted medications table"
+      tabIndex={0}
+    >
       <table className="data-table">
-        <caption className="field-label" style={{ textAlign: 'left' }}>
+        <caption className="field-label caption-left">
           Extracted Medications ({medications.length})
         </caption>
         <thead>

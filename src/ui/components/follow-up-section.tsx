@@ -66,9 +66,9 @@ export function FollowUpSection({ result, context }: FollowUpSectionProps) {
 
   return (
     <section aria-labelledby="refine-heading" className="card stack-sm no-print">
-      <h3 id="refine-heading" style={{ margin: 0 }}>
-        <MessageSquare size={18} aria-hidden="true" style={{ verticalAlign: 'text-bottom' }} /> Ask
-        a Grounded Follow-Up Question
+      <h3 id="refine-heading" className="m-0">
+        <MessageSquare size={18} aria-hidden="true" className="icon-inline" /> Ask a Grounded
+        Follow-Up Question
       </h3>
       <form onSubmit={handleAskFollowUp} className="stack-sm">
         <label htmlFor="refine-question-input" className="field-label">
@@ -78,8 +78,7 @@ export function FollowUpSection({ result, context }: FollowUpSectionProps) {
         <div className="row-wrap">
           <input
             id="refine-question-input"
-            className="input"
-            style={{ flex: '1 1 280px' }}
+            className="input flex-input"
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             disabled={loading}
@@ -97,10 +96,10 @@ export function FollowUpSection({ result, context }: FollowUpSectionProps) {
       )}
       {reply && (
         <div className="alert-banner alert-safe stack-sm" role="status" aria-live="polite">
-          <p style={{ margin: 0 }}>
+          <p className="m-0">
             <strong>Guidance:</strong> {reply.answer}
           </p>
-          <p style={{ margin: 0 }}>
+          <p className="m-0">
             <strong>Question to ask clinician:</strong> &ldquo;{reply.clinicianQuestionToAsk}&rdquo;
           </p>
         </div>

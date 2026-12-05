@@ -271,6 +271,118 @@ body {
   font-size: 0.88rem;
 }
 
+.row-between {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.row-end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.m-0 {
+  margin: 0;
+}
+
+.mt-xs {
+  margin: 0.2rem 0 0;
+}
+
+.my-xs {
+  margin: 0.25rem 0;
+}
+
+.heading-hero {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.heading-stage {
+  margin-top: 0;
+  margin-bottom: 0.25rem;
+}
+
+.heading-banner {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.step-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.badge-active {
+  background: var(--primary);
+  color: var(--primary-ink);
+  border-color: var(--primary);
+}
+
+.badge-step {
+  margin-right: 0.45rem;
+}
+
+.action-list {
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+.alert-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.alert-source {
+  margin: 0;
+  color: inherit;
+}
+
+.icon-inline {
+  vertical-align: text-bottom;
+}
+
+.flex-input {
+  flex: 1 1 280px;
+}
+
+.status-slot {
+  min-height: 1.25rem;
+}
+
+.metric-card {
+  padding: 0.75rem;
+}
+
+.metric-value {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.sbar-dt {
+  font-weight: 700;
+}
+
+.sbar-dd {
+  margin: 0.15rem 0 0;
+}
+
+.caption-left {
+  text-align: left;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -53,8 +53,8 @@ function VoiceTranscriptField({
 
   return (
     <div className="stack-sm">
-      <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
-        <label htmlFor="voice-transcript-input" className="field-label" style={{ margin: 0 }}>
+      <div className="row-between">
+        <label htmlFor="voice-transcript-input" className="field-label m-0">
           Voice Symptom Note
         </label>
         {supported && (
@@ -137,7 +137,7 @@ function PhotoUploadField({
         className="input"
       />
       {stagedImage ? (
-        <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
+        <div className="row-between">
           <span className="badge">
             <FileImage size={14} aria-hidden="true" />
             <span>{stagedImage.fileName}</span>
@@ -152,7 +152,7 @@ function PhotoUploadField({
           </button>
         </div>
       ) : (
-        <p className="muted" style={{ margin: 0 }}>
+        <p className="muted m-0">
           <Upload size={14} aria-hidden="true" /> Processed in memory only; never stored on disk.
         </p>
       )}

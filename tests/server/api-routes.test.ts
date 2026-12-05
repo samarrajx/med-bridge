@@ -81,6 +81,53 @@ describe('server/api-routes', () => {
     expect((await intakePost(emptyIntake)).status).toBe(400);
   });
 
+  it('enforces 415, 413, 400, and 429 across /api/verify and /api/refine', async () => {
+    const endpoints = [
+      { name: '/api/verify', handler: verifyPost, url: 'http://localhost/api/verify' },
+      { name: '/api/refine', handler: refinePost, url: 'http://localhost/api/refine' },
+    ];
+
+    for (const ep of endpoints) {
+      const badCt = new Request(ep.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain', 'x-real-ip': `ip-ct-${ep.name}` },
+        body: '{}',
+      });
+      expect((await ep.handler(badCt)).status).toBe(415);
+
+      const headerTooLarge = new Request(ep.url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': String(MAX_REQUEST_BYTES + 1),
+          'x-real-ip': `ip-size-${ep.name}`,
+        },
+        body: '{}',
+      });
+      expect((await ep.handler(headerTooLarge)).status).toBe(413);
+
+      const badZod = new Request(ep.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-real-ip': `ip-zod-${ep.name}` },
+        body: JSON.stringify({}),
+      });
+      expect((await ep.handler(badZod)).status).toBe(400);
+
+      const rlIp = `203.0.113.${ep.name === '/api/verify' ? '11' : '12'}`;
+      for (let i = 0; i < 30; i += 1) {
+        globalRateLimiter.assertAllowed(rlIp);
+      }
+      const rateLimited = new Request(ep.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-real-ip': rlIp },
+        body: '{}',
+      });
+      const res429 = await ep.handler(rateLimited);
+      expect(res429.status).toBe(429);
+      expect(res429.headers.get('Retry-After')).toBeTruthy();
+    }
+  });
+
   it('returns 429 when rate limiter is exhausted', async () => {
     for (let i = 0; i < 30; i += 1) {
       globalRateLimiter.assertAllowed('198.51.100.10');

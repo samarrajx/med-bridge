@@ -241,5 +241,15 @@ describe('ui/MedBridgeApp', () => {
     await user.click(screen.getByRole('button', { name: /Print 1-Page Brief/i }));
     expect(printSpy).toHaveBeenCalledTimes(1);
     printSpy.mockRestore();
+
+    // Back-navigation between steps works cleanly
+    await user.click(screen.getByRole('button', { name: /Edit Confirmed Medications/i }));
+    expect(
+      screen.getByRole('heading', { name: /2\. Human Verification Gate/i }),
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Back to Intake/i }));
+    expect(
+      screen.getByRole('heading', { name: /1\. Drop Any Messy Medical Input/i }),
+    ).toBeInTheDocument();
   });
 });

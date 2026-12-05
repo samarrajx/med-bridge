@@ -142,4 +142,43 @@ describe('server/intake-service', () => {
     expect(res.medications.some((m) => m.normalizedName === 'eliquis')).toBe(true);
     expect(res.context.allergies).toContain('penicillin');
   });
+
+  it('forwards voice and inline bottle photo parts to Gemini and flags offline photo limitation', async () => {
+    let capturedPartCount = 0;
+    const adapter: GeminiClientAdapter = {
+      async generateJson(input) {
+        capturedPartCount = input.parts.length;
+        return validGeminiJson;
+      },
+    };
+
+    const withImage = await structureMessyIntake(
+      {
+        messyText: '',
+        voiceTranscript: 'Dad seems drowsy after taking tylenol',
+        image: { mimeType: 'image/png', base64Data: 'AAAA' },
+      },
+      adapter,
+    );
+    expect(capturedPartCount).toBe(2);
+    expect(withImage.extractionMode).toBe('gemini');
+
+    clearIntakeCache();
+    const offlineWithImage = await structureMessyIntake(
+      {
+        messyText: 'Grandma took Advil 200mg once daily and is very sleepy',
+        voiceTranscript: '',
+        image: { mimeType: 'image/jpeg', base64Data: 'BBBB' },
+      },
+      {
+        async generateJson() {
+          throw 'string-failure';
+        },
+      },
+    );
+    expect(offlineWithImage.extractionMode).toBe('offline_deterministic');
+    expect(offlineWithImage.context.patientLabel).toBe('Grandma');
+    expect(offlineWithImage.context.symptoms).toContain('unusual drowsiness');
+    expect(offlineWithImage.warnings.some((w) => w.includes('Uploaded image'))).toBe(true);
+  });
 });

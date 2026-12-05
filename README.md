@@ -40,9 +40,9 @@ Consider a caregiver entering this messy note:
 
 ## Security, Resilience & Accessibility
 
-- **Security & Privacy:** `GEMINI_API_KEY` stays strictly server-side; untrusted caregiver text is wrapped in `<untrusted_*>` delimiters; no database or disk persistence of patient inputs; strict MIME allowlist, `3.5 MB` body cap, `400/405/413/415/429` handling, and CSP/security headers in `next.config.ts`.
+- **Security & Privacy:** `GEMINI_API_KEY` stays strictly server-side; untrusted caregiver text is wrapped in `<untrusted_*>` delimiters; no database or disk persistence of patient inputs; strict MIME allowlist, `3.5 MB` body cap, `400/405/413/415/429` handling, per-request nonce CSP in `src/proxy.ts` (zero `'unsafe-inline'`), and full security documentation in `SECURITY.md`.
 - **Latency, Caching & Resilience:** Bounded SHA-256 TTL cache, shared `fetchJsonWithRetry` with `AbortController` timeouts, stale-request cancellation on the client, and labeled offline deterministic fallbacks if Gemini or external APIs are unavailable.
-- **Accessibility Verification:** Skip link, semantic landmarks, `aria-live="polite"` status updates, `role="alert"` errors, programmatic focus movement to results, icon+text urgency indicators, light/dark high-contrast themes, `@media print` 1-page brief, and automated `axe-core` checks.
+- **Accessibility Verification:** Skip link, semantic landmarks, `aria-live="polite"` status updates, `role="alert"` errors, programmatic focus movement to results, icon+text urgency indicators, light/dark high-contrast themes, `@media print` 1-page brief, and real-browser Playwright `@axe-core/playwright` (`color-contrast` included) + keyboard-only checks.
 
 ---
 
@@ -59,7 +59,7 @@ Consider a caregiver entering this messy note:
 - **Framework & Language:** Next.js 16 (App Router), React 19, TypeScript (`strict`, `noUncheckedIndexedAccess`, zero `any`), Zod 4.
 - **GenAI Services:** Google Gemini API via official `@google/genai` server SDK (`gemini-3.8-flash` primary, `gemini-3.5-flash-lite` fallback) for multimodal bottle/note extraction, plain-language action explanation, and grounded follow-up Q&A. **Gemini never originates clinical dosage limits, RxCUIs, or interaction rules** — all safety math and triage levels are deterministic.
 - **External Data Sources:** NIH RxNorm REST API (`rxnav.nlm.nih.gov`) and U.S. openFDA Drug Label API (`api.fda.gov`).
-- **Testing & Quality Gate:** Vitest, Testing Library, `axe-core`, ESLint, Prettier, GitHub Actions CI.
+- **Testing & Quality Gate:** Vitest (90% line/function/branch/statement floors), `fast-check` domain property tests, Testing Library, Playwright + `@axe-core/playwright` E2E, ESLint, Prettier, GitHub Actions CI.
 
 ### Local Setup & Verification
 
@@ -67,5 +67,5 @@ Consider a caregiver entering this messy note:
 cp .env.example .env.local
 # Add GEMINI_API_KEY in .env.local (optional: app also runs with labeled offline fallback)
 npm ci
-npm run format:check && npm run lint && npm run typecheck && npm run test:coverage && npm audit --audit-level=high && npm run build
+npm run format:check && npm run lint && npm run typecheck && npm run test:coverage && npm audit --audit-level=high && npm run build && npm run test:e2e
 ```

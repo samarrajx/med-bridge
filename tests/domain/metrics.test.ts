@@ -80,4 +80,38 @@ describe('domain/metrics', () => {
     expect(brief.background).toContain('penicillin');
     expect(brief.recommendation).toContain('Immediate emergency evaluation');
   });
+
+  it('formats SBAR defaults for blank patient/meds/symptoms and URGENT_CLINIC/PHARMACIST_REVIEW tiers', () => {
+    const urgentBrief = formatSbarBrief(
+      'URGENT_CLINIC',
+      { patientLabel: '  ', ageYears: null, allergies: [], symptoms: [], caregiverIntent: '' },
+      [{ ...sampleMed, rxcui: null, dailyTotalMg: null, scheduleNote: '' }],
+      [
+        {
+          id: 'w1',
+          severity: 'warning',
+          category: 'duplicate_ingredient',
+          title: 'Dup',
+          detail: 'Detail',
+          evidenceSource: 'Rules',
+          affectedMedIds: ['med-1'],
+        },
+      ],
+    );
+    expect(urgentBrief.situation).toContain('Patient — Urgency: URGENT CLINIC');
+    expect(urgentBrief.background).toContain('dose unverified');
+    expect(urgentBrief.background).toContain('Allergies: None reported');
+    expect(urgentBrief.assessment).toContain('[WARNING] Dup');
+    expect(urgentBrief.recommendation).toContain('Same-day clinician review');
+
+    const pharmBrief = formatSbarBrief(
+      'PHARMACIST_REVIEW',
+      sampleContext,
+      [],
+      [],
+      '2026-12-05T10:00:00.000Z',
+    );
+    expect(pharmBrief.background).toContain('No medications confirmed');
+    expect(pharmBrief.recommendation).toContain('Review medication list');
+  });
 });

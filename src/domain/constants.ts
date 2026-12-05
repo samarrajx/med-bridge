@@ -72,7 +72,7 @@ export const RED_FLAG_SYMPTOMS: ReadonlyArray<{
   },
   {
     pattern:
-      /\b(can't breathe|cannot breathe|shortness of breath|trouble breathing|wheezing badly)\b/i,
+      /\b(can't breathe|cannot breathe|shortness of breath|trouble breathing|difficulty breathing|hard to breathe|wheezing badly)\b/i,
     label: 'Acute breathing difficulty reported',
     urgency: 'EMERGENCY_911',
   },

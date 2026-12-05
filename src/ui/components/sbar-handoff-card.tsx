@@ -47,8 +47,8 @@ export function SbarHandoffCard({ brief }: SbarHandoffCardProps) {
 
   return (
     <section aria-labelledby="sbar-heading" className="card stack-sm">
-      <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
-        <h3 id="sbar-heading" style={{ margin: 0 }}>
+      <div className="row-between">
+        <h3 id="sbar-heading" className="m-0">
           1-Page Doctor / ER SBAR Handoff Brief
         </h3>
         <div className="row-wrap no-print">
@@ -75,22 +75,22 @@ export function SbarHandoffCard({ brief }: SbarHandoffCardProps) {
             : ''}
       </div>
 
-      <dl className="stack-sm" style={{ margin: 0 }}>
+      <dl className="stack-sm m-0">
         <div>
-          <dt style={{ fontWeight: 700 }}>S — Situation</dt>
-          <dd style={{ margin: '0.15rem 0 0' }}>{brief.situation}</dd>
+          <dt className="sbar-dt">S — Situation</dt>
+          <dd className="sbar-dd">{brief.situation}</dd>
         </div>
         <div>
-          <dt style={{ fontWeight: 700 }}>B — Background (Medications &amp; Allergies)</dt>
-          <dd style={{ margin: '0.15rem 0 0' }}>{brief.background}</dd>
+          <dt className="sbar-dt">B — Background (Medications &amp; Allergies)</dt>
+          <dd className="sbar-dd">{brief.background}</dd>
         </div>
         <div>
-          <dt style={{ fontWeight: 700 }}>A — Deterministic Safety Assessment</dt>
-          <dd style={{ margin: '0.15rem 0 0' }}>{brief.assessment}</dd>
+          <dt className="sbar-dt">A — Deterministic Safety Assessment</dt>
+          <dd className="sbar-dd">{brief.assessment}</dd>
         </div>
         <div>
-          <dt style={{ fontWeight: 700 }}>R — Immediate Recommendation</dt>
-          <dd style={{ margin: '0.15rem 0 0' }}>{brief.recommendation}</dd>
+          <dt className="sbar-dt">R — Immediate Recommendation</dt>
+          <dd className="sbar-dd">{brief.recommendation}</dd>
         </div>
       </dl>
     </section>

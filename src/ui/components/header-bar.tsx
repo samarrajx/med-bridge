@@ -23,12 +23,12 @@ const STEPS: ReadonlyArray<{ id: WorkflowStep; label: string }> = [
 export function HeaderBar({ currentStep, theme, onToggleTheme, onReset }: HeaderBarProps) {
   return (
     <header className="card no-print stack-sm" role="banner">
-      <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
+      <div className="row-between">
         <div className="row-wrap">
           <ShieldCheck size={28} aria-hidden="true" color="var(--primary)" />
           <div>
-            <h1 style={{ margin: 0, fontSize: '1.35rem' }}>MedBridge</h1>
-            <p className="muted" style={{ margin: 0 }}>
+            <h1 className="heading-hero">MedBridge</h1>
+            <p className="muted m-0">
               Universal bridge: messy medical history &rarr; RxNorm/FDA-verified actions
             </p>
           </div>
@@ -56,26 +56,14 @@ export function HeaderBar({ currentStep, theme, onToggleTheme, onReset }: Header
       </div>
 
       <nav aria-label="MedBridge workflow progress">
-        <ol
-          className="row-wrap"
-          style={{ listStyle: 'none', padding: 0, margin: 0, gap: '0.5rem' }}
-        >
+        <ol className="step-list">
           {STEPS.map((step) => {
             const active = step.id === currentStep;
             return (
               <li
                 key={step.id}
-                className="badge"
+                className={active ? 'badge badge-active' : 'badge'}
                 aria-current={active ? 'step' : undefined}
-                style={
-                  active
-                    ? {
-                        background: 'var(--primary)',
-                        color: 'var(--primary-ink)',
-                        borderColor: 'var(--primary)',
-                      }
-                    : undefined
-                }
               >
                 {step.label}
               </li>

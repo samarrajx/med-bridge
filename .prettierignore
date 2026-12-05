@@ -1,4 +1,7 @@
 .next/
 coverage/
+test-results/
+playwright-report/
+blob-report/
 node_modules/
 next-env.d.ts

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -7,11 +8,14 @@ export const metadata: Metadata = {
     'Gemini-powered universal bridge turning messy pill photos, voice notes, and medical histories into FDA/RxNorm-verified actions and ER SBAR briefs.',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Force per-request dynamic SSR so Next.js binds the request's CSP nonce from proxy headers.
+  await headers();
+
   return (
     <html lang="en">
       <body>

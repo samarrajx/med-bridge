@@ -37,10 +37,10 @@ export function IntakePanel(props: IntakePanelProps) {
   return (
     <section aria-labelledby="intake-heading" className="card stack-md">
       <div>
-        <h2 id="intake-heading" style={{ marginTop: 0, marginBottom: '0.25rem' }}>
+        <h2 id="intake-heading" className="heading-stage">
           1. Drop Any Messy Medical Input
         </h2>
-        <p className="muted" style={{ margin: 0 }}>
+        <p className="muted m-0">
           Paste scribbled notes, dictate a voice symptom report, or upload a pill bottle / discharge
           photo. MedBridge structures it first and lets you confirm before verification.
         </p>
@@ -68,7 +68,7 @@ export function IntakePanel(props: IntakePanelProps) {
         onImageChange={props.onImageChange}
         onLocalError={props.onLocalError}
       />
-      <div className="row-wrap" style={{ justifyContent: 'flex-end' }}>
+      <div className="row-end">
         <button
           type="button"
           className="btn btn-primary"
